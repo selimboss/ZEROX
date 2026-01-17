@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu de Plateforme SELIM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Menu de sélection de mode -->
+        <div id="mode-menu">
+            <h1>SELIM GAME</h1>
+            <h2>Choisis ton mode</h2>
+            <div class="mode-buttons-container">
+                <button onclick="startNormalMode()" class="mode-btn normal-btn">
+                    <span class="mode-icon">🎮</span>
+                    <span class="mode-title">MODE NORMAL</span>
+                    <span class="mode-desc">Atteins le drapeau pour gagner!</span>
+                </button>
+                <button onclick="startSurvivalMode()" class="mode-btn survival-btn">
+                    <span class="mode-icon">💀</span>
+                    <span class="mode-title">MODE SURVIE</span>
+                    <span class="mode-desc">Survis aux vagues d'ennemis!</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="score">Score: <span id="score-value">0</span></div>
+        <div id="lives">Vies: <span id="lives-value">3</span></div>
+
+        <!-- Stats Mode Survie -->
+        <div id="survival-stats" style="display: none;">
+            <div id="wave">Vague: <span id="wave-value">1</span></div>
+            <div id="time-survived">Temps: <span id="time-value">0:00</span></div>
+            <div id="kills">Éliminations: <span id="kills-value">0</span></div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+        <div id="game-over">
+            <h1>GAME OVER</h1>
+            <p>Score final: <span id="final-score">0</span></p>
+            <button onclick="restartGame()">Rejouer</button>
+            <button onclick="backToMenu()">Menu</button>
+        </div>
+        <div id="win-screen">
+            <h1>BRAVO !</h1>
+            <p>Tu as gagn&eacute; !</p>
+            <p>Score: <span id="win-score">0</span></p>
+            <button onclick="restartGame()">Rejouer</button>
+            <button onclick="backToMenu()">Menu</button>
+        </div>
+
+        <!-- Écran Game Over Survie -->
+        <div id="survival-over">
+            <h1>FIN DE SURVIE</h1>
+            <p>Vague atteinte: <span id="final-wave">1</span></p>
+            <p>Temps survécu: <span id="final-time">0:00</span></p>
+            <p>Ennemis éliminés: <span id="final-kills">0</span></p>
+            <p>Score total: <span id="survival-final-score">0</span></p>
+            <button onclick="restartSurvival()">Rejouer Survie</button>
+            <button onclick="backToMenu()">Menu</button>
+        </div>
+        <button id="codes-btn" onclick="openCodesMenu()">CODES</button>
+        <div id="codes-menu">
+            <h2>Entrer un code</h2>
+            <input type="password" id="code-input" placeholder="Tape ton code ici...">
+            <button onclick="checkCode()">Valider</button>
+            <button onclick="closeCodesMenu()">Fermer</button>
+            <p id="code-message"></p>
+        </div>
+    </div>
+    <div id="controls">
+        <p><strong>Contr&ocirc;les AZERTY:</strong> A = Gauche | E = Droite | Espace = Sauter</p>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
