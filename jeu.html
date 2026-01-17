@@ -882,6 +882,7 @@
             equippedSword: null,
             equippedCompanion: null,
             equippedAura: 'none',
+            equippedAbility: null,
             questProgress: {},
             completedQuests: [],
             dragonKills: 0,
@@ -929,6 +930,7 @@
                     equippedSword: loadedData.equippedSword || null,
                     equippedCompanion: loadedData.equippedCompanion || null,
                     equippedAura: loadedData.equippedAura || 'none',
+                    equippedAbility: loadedData.equippedAbility || null,
                     questProgress: loadedData.questProgress || {},
                     completedQuests: loadedData.completedQuests || [],
                     dragonKills: loadedData.dragonKills || 0,
@@ -1098,17 +1100,28 @@
             if (currentTab === 'abilities') {
                 items.forEach(item => {
                     const owned = playerData.ownedAbilities.includes(item.id);
+                    const equipped = playerData.equippedAbility === item.id;
                     const canBuy = playerData.coins >= item.price && !owned;
                     const rarityColors = { common: '#888', rare: '#00BFFF', epic: '#9932CC', legendary: '#FFD700', mythic: '#FF00FF' };
 
+                    let btnHtml = '';
+                    if (equipped) {
+                        btnHtml = `<button class="item-btn btn-equipped">✅ EQUIPE</button>`;
+                    } else if (owned) {
+                        btnHtml = `<button class="item-btn btn-equip" onclick="equipAbility('${item.id}')">Equiper</button>`;
+                    } else if (canBuy) {
+                        btnHtml = `<button class="item-btn btn-buy" onclick="buyAbility('${item.id}')">Acheter</button>`;
+                    } else {
+                        btnHtml = `<button class="item-btn btn-equipped">Pas assez $</button>`;
+                    }
+
                     container.innerHTML += `
-                        <div class="shop-item" style="border: 2px solid ${owned ? '#00C853' : rarityColors[item.rarity]};">
+                        <div class="shop-item" style="border: 2px solid ${equipped ? '#00C853' : owned ? rarityColors[item.rarity] : '#333'};">
                             <div class="item-icon">${item.icon}</div>
                             <div class="item-name" style="color: ${rarityColors[item.rarity]};">${item.name}</div>
                             <div class="item-desc">${item.desc}</div>
-                            <div class="item-price" style="background: ${owned ? 'linear-gradient(135deg, #00C853, #00E676)' : 'linear-gradient(135deg, #667eea, #764ba2)'};">${owned ? '✅ ACTIVE' : '💰 ' + item.price}</div>
-                            <button class="item-btn ${owned ? 'btn-equipped' : canBuy ? 'btn-buy' : 'btn-equipped'}"
-                                onclick="${!owned && canBuy ? `buyAbility('${item.id}')` : ''}">${owned ? 'Debloque!' : canBuy ? 'Acheter' : 'Pas assez $'}</button>
+                            <div class="item-price" style="background: ${owned ? 'linear-gradient(135deg, #00C853, #00E676)' : 'linear-gradient(135deg, #667eea, #764ba2)'};">${owned ? '✅ POSSEDE' : '💰 ' + item.price}</div>
+                            ${btnHtml}
                         </div>
                     `;
                 });
@@ -1597,7 +1610,13 @@
         let isGroundPounding = false;
 
         function hasAbility(abilityId) {
-            return playerData.ownedAbilities && playerData.ownedAbilities.includes(abilityId);
+            return playerData.equippedAbility === abilityId;
+        }
+
+        function equipAbility(abilityId) {
+            playerData.equippedAbility = abilityId;
+            saveData();
+            renderShopItems();
         }
 
         // ============================================
